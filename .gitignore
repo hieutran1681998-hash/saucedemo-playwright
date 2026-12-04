@@ -1,0 +1,8 @@
+.venv/
+.validation-deps/
+.playwright-browsers/
+.pytest_cache/
+__pycache__/
+.env
+reports/
+test-results/
