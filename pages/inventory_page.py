@@ -25,5 +25,9 @@ class InventoryPage:
     def open_product(self, name: str) -> None:
         self.items.get_by_text(name, exact=True).click()
 
+    def add_to_cart(self, name: str) -> None:
+        item = self.items.filter(has=self.page.get_by_text(name, exact=True))
+        item.get_by_role("button", name="Add to cart", exact=True).click()
+
     def back_to_products(self) -> None:
         self.back_button.click()
