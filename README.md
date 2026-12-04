@@ -1,6 +1,6 @@
-# SauceDemo Login UI tests
+# SauceDemo UI tests
 
-Bộ kiểm thử tự động cho màn hình Login của [SauceDemo](https://www.saucedemo.com/) dùng Python 3.10, Playwright, Chromium và pytest. Xem [6 test case](docs/login.md) để đối chiếu dữ liệu và kết quả mong muốn.
+Bộ kiểm thử tự động cho [SauceDemo](https://www.saucedemo.com/) dùng Python 3.10, Playwright, Chromium và pytest. Xem [6 test case Login](docs/login.md) và [5 test case Inventory](docs/inventory.md).
 
 ## Chạy trên Windows PowerShell
 
@@ -9,10 +9,12 @@ python -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements.txt
 .venv/Scripts/python.exe -m playwright install chromium --only-shell
 .venv/Scripts/python.exe -m pytest tests/test_login.py --html=reports/login.html --self-contained-html
+.venv/Scripts/python.exe -m pytest tests/test_inventory.py --html=reports/inventory.html --self-contained-html
+.venv/Scripts/python.exe -m pytest --html=reports/regression.html --self-contained-html
 ```
 
-Mở `reports/login.html` trong trình duyệt rồi chọn **Show all details** để xem kỳ vọng và ảnh UI theo từng case. Để chạy toàn bộ suite, bỏ đối số `tests/test_login.py` khỏi lệnh pytest.
+Mở báo cáo HTML tương ứng trong trình duyệt rồi chọn **Show all details** để xem kỳ vọng và ảnh UI theo từng case.
 
 ## Chạy trên GitHub Actions
 
-Workflow **Login UI tests** chạy khi push vào `main`, khi có pull request vào `main`, hoặc khi chọn **Run workflow** trong tab **Actions**. Mở lượt chạy và tải artifact **login-test-results**. Giải nén rồi mở `reports/login.html` trong trình duyệt. Workflow vẫn tải báo cáo đã tạo nếu pytest trả về lỗi.
+Workflow **SauceDemo UI tests** chạy khi push vào `main`, khi có pull request vào `main`, hoặc khi chọn **Run workflow** trong tab **Actions**. Hai nhóm chạy độc lập và tải báo cáo đã tạo lên artifact `login-test-results` và `inventory-test-results`, kể cả khi pytest trả về lỗi. Giải nén artifact rồi mở file HTML tương ứng trong trình duyệt.
